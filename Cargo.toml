@@ -14,9 +14,9 @@ categories = ["web-programming", "encoding"]
 include = ["/src/", "/tests/*.rs", "/generator/", "/build.rs", "/docs/", "/README.md", "/LICENSE.md", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md", "/Cargo.lock"]
 
 [dependencies]
-serde = "1"
-serde_json = { version = "1", features = ["preserve_order"] }
-time = { version = "0.3", features = ["parsing"] }
+serde = "1.0.229"
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+time = { version = "0.3.55", features = ["parsing"] }
 
 [lints.rust]
 unsafe_code = "forbid"
