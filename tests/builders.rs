@@ -203,7 +203,7 @@ fn scripts_escape_html_without_corrupting_json_and_escape_nonce_attributes() {
 #[test]
 fn graph_links_are_live_even_if_the_helper_node_is_hidden() {
     let mut graph = Graph::new();
-    let organization = graph.organization().clone();
+    let organization = graph.organization();
     graph.product().name("My cool Product").brand(&organization);
     graph.hide("Organization", None);
     graph.organization().name("My awesome Company");

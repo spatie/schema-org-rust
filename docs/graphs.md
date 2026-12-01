@@ -42,7 +42,12 @@ Nodes render grouped by type in first-insertion order, then by local key inserti
 
 ## Managing nodes
 
-`has` checks a type/key pair. `get` returns a shared node handle or `CollectionError::NotFound`. `add` rejects duplicates with `CollectionError::AlreadyExists`; `set` inserts or replaces. `remove` deletes a node. `get_nodes` returns shared handles with their local keys, including hidden nodes.
+- `has` checks a type/key pair, including hidden nodes.
+- `get` returns a shared node handle or `CollectionError::NotFound`.
+- `add` rejects duplicates with `CollectionError::AlreadyExists`.
+- `set` inserts or replaces without changing the node's position.
+- `remove` deletes a node and returns its shared handle.
+- `get_nodes` returns shared handles with their local keys, including hidden nodes.
 
 ```rust
 # use spatie_schema_org::{Graph, Schema};

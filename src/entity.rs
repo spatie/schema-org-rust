@@ -22,7 +22,7 @@ struct Data {
     nonce: String,
 }
 
-/// A fluent builder with shared ownership, like the PHP builder.
+/// A fluent builder with shared ownership.
 ///
 /// Cloning shares the entity. Nested entities and graph nodes see subsequent changes.
 /// Builders are single-threaded; serialize to a JSON value before sending across threads.
@@ -69,7 +69,7 @@ impl<T> Entity<T> {
         CONTEXT
     }
 
-    /// Set a property, ignoring null and empty strings just like the PHP builder.
+    /// Set a property, ignoring null and empty strings.
     pub fn set_property(&mut self, name: impl Into<String>, value: impl IntoProperty) -> &mut Self {
         let property = value.into_property();
         if matches!(&property.0, PropertyValue::Json(value) if value.is_null() || value == "") {
@@ -323,7 +323,11 @@ impl IntoProperty for Property {
 }
 impl<T> IntoProperty for Entity<T> {
     fn into_property(self) -> Property {
-        Property(PropertyValue::Entity(self.erased()))
+        Property(PropertyValue::Entity(Entity {
+            type_name: self.type_name,
+            data: self.data,
+            marker: PhantomData,
+        }))
     }
 }
 impl<T> IntoProperty for &Entity<T> {
@@ -397,7 +401,12 @@ impl<V: IntoProperty, const N: usize> IntoProperty for [V; N] {
 }
 impl<V: IntoProperty + Clone> IntoProperty for &[V] {
     fn into_property(self) -> Property {
-        self.to_vec().into_property()
+        Property(PropertyValue::Array(
+            self.iter()
+                .cloned()
+                .map(IntoProperty::into_property)
+                .collect(),
+        ))
     }
 }
 impl<K: Into<String>, V: IntoProperty> IntoProperty for std::collections::BTreeMap<K, V> {

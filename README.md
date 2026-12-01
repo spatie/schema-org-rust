@@ -5,7 +5,10 @@
 
 Fluent builders for every Schema.org type and JSON-LD output. A Rust port of [spatie/schema-org](https://github.com/spatie/schema-org), generated from the same Schema.org 30.0 definitions: 925 types, 1,529 properties, and 536 enumeration values.
 
-Build nested entities, link nodes by identifier, collect them in a graph, or describe one entity with multiple types. Scripts escape HTML delimiters and support CSP nonces.
+- Build nested entities and link nodes by identifier.
+- Collect nodes in a graph or describe one entity with multiple types.
+- Keep shared entities live until rendering, including changes made after nesting.
+- Embed JSON-LD scripts with escaped HTML delimiters and CSP nonces.
 
 ## Support us
 

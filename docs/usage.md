@@ -29,7 +29,10 @@ contact.area_served("Worldwide");
 assert_eq!(business.to_value()["contactPoint"]["areaServed"], "Worldwide");
 ```
 
-Clones share the same entity, including later changes. Graphs and multi-typed entities also share their contents when cloned or nested. Builders are single-threaded. Serialize to an owned `serde_json::Value` before sending data across threads. Use identifier references rather than nesting an entity into itself or constructing a nesting cycle.
+- Clones share the same entity, including later changes.
+- Graphs and multi-typed entities share their contents when cloned or nested.
+- Builders are single-threaded. Serialize to an owned `serde_json::Value` before sending data across threads.
+- Use identifier references rather than nesting an entity into itself or constructing a nesting cycle.
 
 The API permits every generated property on every entity. It does not validate Schema.org domain/range rules. Refer to [schema.org](https://schema.org) and validate the final document with Google's [Rich Results Test](https://search.google.com/test/rich-results).
 

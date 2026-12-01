@@ -4,10 +4,12 @@
 mod entity;
 mod generated;
 mod graph;
+mod multi_typed_entity;
 
 pub use entity::{Entity, IntoProperty, Property as PropertyInput, Reference, SchemaType};
 pub use generated::*;
-pub use graph::{Error as CollectionError, Graph, MultiTypedEntity};
+pub use graph::{Error as CollectionError, Graph};
+pub use multi_typed_entity::MultiTypedEntity;
 
 /// Default JSON-LD context.
 pub const CONTEXT: &str = "https://schema.org";
