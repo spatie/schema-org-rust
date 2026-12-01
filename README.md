@@ -28,7 +28,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 
 ## Documentation
 
-All documentation is available [on our documentation site](https://spatie.be/docs/schema-org-rust).
+All documentation is available [on our documentation site](https://spatie.be/docs/schema-org-rust/v1/introduction).
 
 You can install the package with Cargo:
 
