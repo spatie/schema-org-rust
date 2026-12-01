@@ -2,6 +2,10 @@
 
 All notable changes to `spatie-schema-org` will be documented in this file.
 
+## 2.0.0 - 2026-12-01
+
+- Preserve Schema.org's `3DModel` name in JSON-LD and string-based collection operations while retaining `ThreeDimensionalModel` and `three_dimensional_model()` in Rust. Replace the incorrect `ThreeDimensionalModel` string with `3DModel` when looking up, hiding or removing these nodes.
+
 ## 1.0.1 - 2026-11-30
 
 - Update dependencies to their latest stable versions.

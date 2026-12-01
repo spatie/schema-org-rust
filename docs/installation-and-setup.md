@@ -9,7 +9,7 @@ Add the crate to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-spatie-schema-org = "1"
+spatie-schema-org = "2"
 ```
 
 For a local checkout, use a path dependency instead:

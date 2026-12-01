@@ -8,6 +8,30 @@ use spatie_schema_org::{
 };
 
 #[test]
+fn three_dimensional_models_use_the_schema_org_wire_name() {
+    let mut model = Schema::three_dimensional_model();
+    model.name("Chair");
+    assert_eq!(model.to_value()["@type"], "3DModel");
+
+    let mut graph = Graph::new();
+    graph.add(&model, "chair").unwrap();
+    graph.three_dimensional_model().name("Table");
+    assert_eq!(
+        graph.get_or_create("3DModel", "chair").unwrap().to_value(),
+        model.to_value()
+    );
+    assert_eq!(
+        graph.to_value()["@graph"],
+        json!([{"@type":"3DModel", "name":"Chair"}, {"@type":"3DModel", "name":"Table"}])
+    );
+
+    let mut multi = MultiTypedEntity::new();
+    multi.three_dimensional_model().name("Chair");
+    multi.product().sku("chair-1");
+    assert_eq!(multi.to_value()["@type"], json!(["3DModel", "Product"]));
+}
+
+#[test]
 fn fluent_builders_preserve_nested_live_entities_and_arrays() {
     let mut contact = Schema::contact_point();
     let mut business = Schema::local_business();
