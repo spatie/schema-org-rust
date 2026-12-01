@@ -4,7 +4,7 @@ use crate::{Entity, Graph, IntoProperty, MultiTypedEntity, SchemaType};
 pub const SCHEMA_VERSION: &str = "30.0";
 /// Every generated Schema.org type name.
 pub const TYPE_NAMES: &[&str] = &[
-    "ThreeDimensionalModel",
+    "3DModel",
     "AMRadioChannel",
     "APIReference",
     "AboutPage",
@@ -936,7 +936,7 @@ pub mod types {
     #[derive(Debug, Clone, Copy, PartialEq, Eq)]
     pub struct ThreeDimensionalModel;
     impl super::SchemaType for ThreeDimensionalModel {
-        const NAME: &'static str = "ThreeDimensionalModel";
+        const NAME: &'static str = "3DModel";
     }
     /// Schema.org `AMRadioChannel`. See <https://schema.org/AMRadioChannel>.
     #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -18169,7 +18169,7 @@ impl<T> Entity<T> {
 impl Graph {
     /// Get or create a shared handle to the default `ThreeDimensionalModel` node.
     pub fn three_dimensional_model(&mut self) -> Entity {
-        self.ensure("ThreeDimensionalModel", Self::IDENTIFIER_DEFAULT)
+        self.ensure("3DModel", Self::IDENTIFIER_DEFAULT)
     }
     /// Get or create a shared handle to the default `AMRadioChannel` node.
     pub fn am_radio_channel(&mut self) -> Entity {
@@ -21892,8 +21892,7 @@ impl Graph {
 impl MultiTypedEntity {
     /// Get or create a shared handle to the default `ThreeDimensionalModel` node.
     pub fn three_dimensional_model(&mut self) -> Entity {
-        self.graph
-            .ensure("ThreeDimensionalModel", Graph::IDENTIFIER_DEFAULT)
+        self.graph.ensure("3DModel", Graph::IDENTIFIER_DEFAULT)
     }
     /// Get or create a shared handle to the default `AMRadioChannel` node.
     pub fn am_radio_channel(&mut self) -> Entity {

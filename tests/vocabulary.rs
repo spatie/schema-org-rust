@@ -4,22 +4,10 @@ use spatie_schema_org::*;
 fn type_builders_and_collection_accessors_0() {
     let mut graph = Graph::new();
     let mut multi = MultiTypedEntity::new();
-    assert_eq!(
-        Schema::three_dimensional_model().get_type(),
-        "ThreeDimensionalModel"
-    );
-    assert_eq!(
-        ThreeDimensionalModel::new().get_type(),
-        "ThreeDimensionalModel"
-    );
-    assert_eq!(
-        graph.three_dimensional_model().get_type(),
-        "ThreeDimensionalModel"
-    );
-    assert_eq!(
-        multi.three_dimensional_model().get_type(),
-        "ThreeDimensionalModel"
-    );
+    assert_eq!(Schema::three_dimensional_model().get_type(), "3DModel");
+    assert_eq!(ThreeDimensionalModel::new().get_type(), "3DModel");
+    assert_eq!(graph.three_dimensional_model().get_type(), "3DModel");
+    assert_eq!(multi.three_dimensional_model().get_type(), "3DModel");
     assert_eq!(Schema::am_radio_channel().get_type(), "AMRadioChannel");
     assert_eq!(AMRadioChannel::new().get_type(), "AMRadioChannel");
     assert_eq!(graph.am_radio_channel().get_type(), "AMRadioChannel");
