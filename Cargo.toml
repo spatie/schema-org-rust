@@ -1,6 +1,6 @@
 [package]
 name = "spatie-schema-org"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 rust-version = "1.89"
 authors = ["Freek Van der Herten <freek@spatie.be>"]
@@ -15,7 +15,7 @@ include = ["/src/", "/tests/*.rs", "/generator/", "/build.rs", "/docs/", "/READM
 
 [dependencies]
 serde = "1.0.229"
-serde_json = { version = "1.0.154", features = ["preserve_order"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
 time = { version = "0.3.55", features = ["parsing"] }
 
 [lints.rust]
